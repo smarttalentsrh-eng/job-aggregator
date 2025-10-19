@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 10px; }
+        .job-card { padding: 10px 0; border-bottom: 1px solid #ddd; }
+        .job-title { font-weight: bold; font-size: 16px; }
+        .job-meta { color: #555; font-size: 14px; margin: 3px 0; }
+        .job-link { margin-top: 5px; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    {% for job in jobs %}
+        <div class="job-card">
+            <div class="job-title">{{ job.titre }}</div>
+            <div class="job-meta">{{ job.entreprise or "Entreprise inconnue" }} — {{ job.lieu or "Lieu non renseigné" }} — {{ job.date_publication.strftime('%d/%m/%Y') if job.date_publication else "" }}</div>
+            <div class="job-link"><a href="{{ job.url_source }}" target="_blank">Voir l’annonce</a></div>
+        </div>
+    {% endfor %}
+
+</body>
+</html>

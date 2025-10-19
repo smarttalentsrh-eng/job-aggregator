@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+psycopg2-binary
+sqlalchemy
+pydantic
+python-dotenv
+jinja2
+requests
+beautifulsoup4
+aiohttp
+APScheduler
+python-dateutil
